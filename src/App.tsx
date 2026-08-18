@@ -1,5 +1,5 @@
 import { useAtom } from "jotai"
-import { addUsers, deleteUsers, editUsers, getUsers,  } from "./atom"
+import { addUsers, deleteUsers, editUsers, getUsers,  } from "./store/atom"
 import { useState } from "react"
 
 
