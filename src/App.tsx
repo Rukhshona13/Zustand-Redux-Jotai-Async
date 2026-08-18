@@ -1,99 +1,59 @@
+import { useEffect } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { getUsers } from "./store/Redux"
+import { useZustand } from "./store/Zustand"
 import { useAtom } from "jotai"
-import { addUsers, deleteUsers, editUsers, getUsers,  } from "./store/atom"
-import { useState } from "react"
+import { getTitles } from "./store/atom"
 
 
 export default function App() {
 
-const [open,setOpen]=useState(false)
-const [openE,setOpenE]=useState(false)
 
-const [users]=useAtom(getUsers)
-const [,deleteUser]=useAtom(deleteUsers)
-const [,addUser]=useAtom(addUsers)
-const [,editUser]=useAtom(editUsers)
+const {users1}=useSelector((state)=>state.redux)
+const dispatch=useDispatch()
 
 
 
-const [state,setState]=useState({id:null,job:"",avatar:""})
+const [users3]=useAtom(getTitles)
+
+const {users2,getJobs}=useZustand()
+
+useEffect(()=>{
+dispatch(getUsers())
+getJobs()
+
+},[])
 
 
-function addU(e){
-  e.preventDefault()
-  let obj={
-    job:e.target["job"].value,
-    avatar:e.target["avatar"].value
-  }
-  addUser(obj)
-  setOpen(false)
-  e.target.reset()
-}
+const all=users1.map((user,index)=>({
 
+...user,
+...users2[index],
+...users3[index]
+ 
+}))
 
-
-function editU(e){
-  e.preventDefault()
-  let obj={
-    id:state.id,
-    avatar:e.target["avatar"].value,
-    job:e.target["job"].value
-  }
-  editUser(obj)
-  setOpenE(false)
-  e.target.reset()
-  setState({id:null,job:"",avatar:""})
-
-}
-
+console.log(all)
 
   return (
-   <div>
-
-
-    <dialog open={open}>
-      <h1>Add Dialog</h1>
-      <form  onSubmit={(e)=>addU(e)}>
-<input type="text" name="avatar" placeholder="Avatar"/>
-<input type="text" name="job" placeholder="Job" />
-<button type="submit">Save</button>
-<button onClick={()=>setOpen(false)} type="button">Cancel</button>
-      </form>
-    </dialog>
-
-
-
- <dialog open={openE}>
-      <h1>Edit Dialog</h1>
-      <form onSubmit={(e)=>editU(e)} >
-<input type="text" name="avatar" placeholder="Avatar" defaultValue={state.avatar}/>
-<input type="text" name="job" placeholder="Job" defaultValue={state.job} />
-<button type="submit">Save</button>
-<button onClick={()=>setOpenE(false)} type="button">Cancel</button>
-      </form>
-    </dialog>
-
-
-<button onClick={()=>setOpen(true)}>+ Add</button>
-
-
     <div>
-      {
-        users?.map((user)=>(
-          <div key={user.id}>
-            <img src={user.avatar} alt="" />
-            
- <h1>{user.job}</h1>
-          
-          <p>{user.status?"Active":"Inactive"}</p>
-<button onClick={()=>deleteUser(user.id)}>Delete</button>
-<button onClick={()=>{
-  setOpenE(true)
-  setState({id:user.id,job:user.job,avatar:user.avatar})
-}}>Edit</button>
-          </div>
-        ))
-      }
+      <div>
+        {
+all.map((user)=>(
+  <div key={user.id}>
+  <img src={user.avatar} alt="" />
+  <h3>{user.name}</h3>
+  <p>{user.job}</p>
+  <p>{user.title}</p>
+  <p>{user.status?"Active":"Inactive"}</p>
+
+<button>Delete</button>
+
+  </div>
+
+))
+        }
+      </div>
     </div>
-   </div>
   )
 }

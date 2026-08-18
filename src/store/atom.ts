@@ -1,59 +1,22 @@
-import axios from "axios"
-import { atom } from "jotai"
-
+import axios from "axios";
+import { atom } from "jotai";
 import { atomWithRefresh } from "jotai/utils"
 
-
-
-const api="https://6a073311c83ba8ad9b3ea210.mockapi.io/products"
+const api= "https://json-placeholder.mock.beeceptor.com/todos"
 
 
 
 
-export const getUsers=atomWithRefresh(async ()=>{
+export const getTitles=atomWithRefresh(async ()=>{
     try {
-      let {data}=await axios.get(api)  
-      return data
-    } catch (error) {
-     console.log(error);
-    }
-})
-
-
-
-export const deleteUsers=atom(null,async (get,set,id)=>{
-    try {
-        await axios.delete(`${api}/${id}`)
-        set(getUsers)
+        let {data}=await axios.get(api)
+         console.log(data)
+        return data
+        
     } catch (error) {
         console.log(error);
         
     }
 })
-
-
-export const addUsers=atom({},async (get,set,obj)=>{
-    try {
-        await axios.post(api,obj)
-        set(getUsers)
-    } catch (error) {
-        console.log(error);
-        
-    }
-})
-
-
-export const editUsers=atom({},async (get,set,obj)=>{
-    try {
-        await axios.put(`${api}/${obj.id}`,obj)
-        set(getUsers)
-    } catch (error) {
-        console.log(error);
-        
-    }
-})
-
-
-
 
 
